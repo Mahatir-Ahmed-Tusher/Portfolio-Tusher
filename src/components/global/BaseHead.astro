@@ -1,0 +1,83 @@
+---
+import '../../styles/global.css';
+// @ts-ignore - package exports named AstroSeo but types may not resolve correctly in some setups
+import { AstroSeo } from '@astrolib/seo';
+import { userConfig } from '../../config/index';
+
+// We no longer preload the heavy backgrounds from src/assets to save bandwidth and bundle size.
+// The optimized .webp backgrounds are loaded natively by AppLayout.
+
+// Build safe defaults for SEO
+const siteOrigin = Astro.site ? new URL('/', Astro.site).origin : undefined;
+const canonicalUrl = Astro.props.canonical || siteOrigin;
+const ogUrl = Astro.props.openGraph?.url || siteOrigin;
+// Use a lightweight optimized image for OG
+const ogImageUrl = siteOrigin 
+  ? new URL('/img/macOS-Tahoe-26-Feature.jpg', siteOrigin).toString()
+  : undefined;
+---
+
+<!-- Core meta tags -->
+<meta charset='UTF-8' />
+<meta http-equiv='X-UA-Compatible' content='IE=edge' />
+<meta
+  name='viewport'
+  content='width=device-width, initial-scale=1, maximum-scale=1'
+/>
+<meta name='author' content={userConfig.name} />
+
+<!-- SEO Configuration -->
+<AstroSeo
+  title={Astro.props.title || userConfig.seo.title}
+  description={Astro.props.description || userConfig.seo.description}
+  canonical={canonicalUrl}
+  openGraph={{
+    url: ogUrl,
+    title: Astro.props.openGraph?.title || userConfig.seo.title,
+    description: Astro.props.openGraph?.description || userConfig.seo.description,
+    ...(ogImageUrl ? { images: [{ url: ogImageUrl }] } : {}),
+    site_name: Astro.props.openGraph?.site_name || userConfig.name,
+  }}
+  twitter={{
+    cardType: 'summary_large_image',
+  }}
+/>
+
+<!-- JSON-LD Schema.org -->
+{siteOrigin && (
+  <script type="application/ld+json">
+    {JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'WebSite',
+      url: siteOrigin,
+      name: userConfig.name,
+      description: userConfig.seo.description,
+    })}
+  </script>
+)}
+{siteOrigin && (
+  <script type="application/ld+json">
+    {JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'Person',
+      name: userConfig.name,
+      jobTitle: userConfig.role,
+      url: siteOrigin,
+      sameAs: [userConfig.social.github, userConfig.social.linkedin].filter(Boolean),
+    })}
+  </script>
+)}
+
+<!-- Add your favicon files in public/images/ -->
+<link rel='shortcut icon' href='/favicon.ico' type='image/x-icon' />
+<link rel='icon' href='/favicon.ico' type='image/x-icon' />
+<link rel='apple-touch-icon' href='/favicon.ico' />
+
+<!-- Theme colors for browsers -->
+<meta name='msapplication-TileColor' content={userConfig.theme.secondaryColor} />
+<meta name='theme-color' content={userConfig.theme.secondaryColor} />
+
+<!-- Auto-generated sitemap -->
+<link rel='sitemap' href='/sitemap-index.xml' />
+
+

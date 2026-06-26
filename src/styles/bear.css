@@ -1,0 +1,126 @@
+.bear .markdown {
+  font-family: var(--font-sf-text), -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.bear .markdown a {
+  @apply text-red-500 dark:text-red-400 hover:underline transition-all;
+}
+
+.bear .markdown h1,
+.bear .markdown h2,
+.bear .markdown h3,
+.bear .markdown h4 {
+  @apply font-bold relative text-gray-900 dark:text-white tracking-tight;
+  font-family: var(--font-sf-display), -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.bear .markdown h1 {
+  @apply text-3xl mt-6 mb-4;
+}
+.bear .markdown h1::before {
+  content: "H1";
+}
+
+.bear .markdown h2 {
+  @apply text-2xl mt-8 mb-3;
+}
+.bear .markdown h2::before {
+  content: "H2";
+}
+
+.bear .markdown h3 {
+  @apply text-xl mt-6 mb-2;
+}
+.bear .markdown h3::before {
+  content: "H3";
+}
+
+.bear .markdown h4 {
+  @apply text-lg mt-5 mb-2;
+}
+.bear .markdown h4::before {
+  content: "H4";
+}
+
+.bear .markdown h1::before,
+.bear .markdown h2::before,
+.bear .markdown h3::before,
+.bear .markdown h4::before {
+  @apply absolute text-[10px] font-bold text-red-500/30 dark:text-red-400/30 -left-8 top-1.5 select-none;
+}
+
+.bear .markdown p {
+  @apply mt-4 mb-4 text-sm leading-relaxed text-gray-800 dark:text-gray-200 font-normal;
+}
+
+.bear .markdown h2 + p,
+.bear .markdown h3 + p,
+.bear .markdown h4 + p {
+  @apply mt-2;
+}
+
+.bear .markdown ul,
+.bear .markdown ol {
+  @apply mt-2 mb-4 pl-6 text-sm text-gray-800 dark:text-gray-200 leading-relaxed;
+}
+
+.bear .markdown ul {
+  @apply list-disc;
+}
+
+.bear .markdown ul > li::marker {
+  @apply text-red-500 dark:text-red-400;
+}
+
+.bear .markdown ol {
+  @apply list-decimal;
+}
+
+.bear .markdown li {
+  @apply mt-1;
+}
+
+.bear .markdown li p {
+  @apply m-0 mb-1 inline;
+}
+
+.bear .markdown code {
+  @apply text-[13px] border border-black/10 dark:border-white/10 rounded-md py-0.5 px-1.5 bg-black/5 dark:bg-white/5 text-red-500 dark:text-red-400 font-mono font-medium;
+}
+
+.bear .markdown pre {
+  @apply mt-3 mb-4 text-xs;
+}
+
+.bear .markdown pre code {
+  @apply text-xs bg-transparent border-none p-0 text-inherit;
+}
+
+.bear .markdown pre div {
+  @apply border border-black/10 dark:border-white/10 rounded-lg overflow-hidden bg-black/5 dark:bg-black/30 backdrop-blur-md;
+}
+
+.bear .markdown .token {
+  background: transparent !important;
+}
+
+.bear .markdown img {
+  @apply inline-block rounded-lg shadow-sm border border-black/5 dark:border-white/5 my-4;
+}
+
+.bear .markdown table {
+  @apply mt-4 mb-6 block w-full overflow-auto text-sm border-collapse;
+}
+
+.bear .markdown table td,
+.bear .markdown table th {
+  @apply px-4 py-2 border border-black/10 dark:border-white/10;
+}
+
+.bear .markdown table th {
+  @apply font-semibold bg-black/5 dark:bg-white/5 text-gray-900 dark:text-white;
+}
+
+.bear .markdown table tr {
+  @apply border-t border-black/10 dark:border-white/10 bg-transparent;
+}

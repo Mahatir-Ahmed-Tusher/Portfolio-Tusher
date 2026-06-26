@@ -1,0 +1,23 @@
+---
+import AppLayout from '../layouts/AppLayout';
+
+const backgrounds = [
+  '/wallpapers/mythical-dragon-beast-anime-style.webp',
+  '/wallpapers/anime-style-character-with-fire.webp',
+  '/wallpapers/anime-waterfall-scene.webp'
+];
+
+function getRandomBackground() {
+  return `bg-${Math.floor(Math.random() * backgrounds.length) + 1}`;
+}
+
+const backgroundMap = Object.fromEntries(
+  backgrounds.map((bg, index) => [`bg-${index + 1}`, bg])
+);
+---
+
+<AppLayout
+  client:load
+  initialBg={getRandomBackground()}
+  backgroundMap={backgroundMap}
+/>

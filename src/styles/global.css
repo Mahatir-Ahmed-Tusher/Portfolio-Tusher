@@ -1,0 +1,23 @@
+@import 'tailwindcss';
+@import './liquid-glass.css';
+
+@import './fonts.css';
+@import './bear.css';
+
+:root {
+  --font-sf-display: 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+  --font-sf-text: 'SF Pro Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+  --font-sf-rounded: 'SF Pro Rounded', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sf-text);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .font-mono {
+    font-family: var(--font-mono, 'Menlo', 'Monaco', 'Courier New', monospace);
+  }
+}
